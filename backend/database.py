@@ -138,16 +138,34 @@ def get_latest_arrivals_all_mandis(crop_id):
     """One row per mandi: location, capacity and latest arrival.
     Used for the map and for 'redirect to another mandi' logic."""
     return _query("""
-        SELECT m.mandi_id, m.mandi_name, m.latitude, m.longitude, m.location,
-               m.capacity_tonnes, m.capacity_source,
-               a.arrival_date, a.arrival_quantity AS latest_arrival,
-               a.is_demo AS latest_arrival_is_demo
+        SELECT
+            m.mandi_id,
+            m.mandi_name,
+            m.latitude,
+            m.longitude,
+            m.location,
+            m.capacity_tonnes,
+            m.capacity_source,
+            a.arrival_date,
+            a.arrival_quantity AS latest_arrival,
+            a.is_demo AS latest_arrival_is_demo
         FROM mandis m
+
+        LEFT JOIN (
+            SELECT
+                mandi_id,
+                MAX(arrival_date) AS latest_date
+            FROM mandi_arrivals
+            WHERE crop_id = %s
+            GROUP BY mandi_id
+        ) latest
+            ON latest.mandi_id = m.mandi_id
+
         LEFT JOIN mandi_arrivals a
-            ON a.mandi_id = m.mandi_id AND a.crop_id = %s
-           AND a.arrival_date = (
-                SELECT MAX(arrival_date) FROM mandi_arrivals
-                WHERE mandi_id = m.mandi_id AND crop_id = %s)
+            ON a.mandi_id = latest.mandi_id
+            AND a.crop_id = %s
+            AND a.arrival_date = latest.latest_date
+
         ORDER BY m.mandi_id
     """, (crop_id, crop_id))
 
