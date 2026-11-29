@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17472e">
+    <meta name="description" content="HarvestGuard helps plan tomato harvests and understand mandi congestion risk.">
+    <title>HarvestGuard | Smart Harvest Planning</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Main navigation -->
+    <header class="hg-header">
+        <div class="hg-header-inner">
+            <a class="hg-brand" href="dashboard.html#dashboard" aria-label="HarvestGuard home">
+                <span class="hg-brand-icon" aria-hidden="true">🌱</span>
+                <span class="hg-brand-copy">
+                    <strong>HarvestGuard</strong>
+                    <small>SMART MARKET INTELLIGENCE</small>
+                </span>
+            </a>
+
+            <nav class="hg-nav" aria-label="Main navigation">
+                <a class="hg-nav-link is-active" href="dashboard.html#dashboard" aria-current="page">Dashboard</a>
+                <a class="hg-nav-link" href="#harvest">Harvest Input</a>
+                <a class="hg-nav-link" href="#risk">Risk Analysis</a>
+                <a class="hg-nav-link" href="map.html">Mandi Map</a>
+                <a class="hg-nav-link" href="simulator.html">What-If Simulator</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="dashboard" class="hg-container">
+
+        <!-- Welcome / hero section -->
+        <section class="hg-welcome">
+            <div class="hg-welcome-copy">
+                <p class="hg-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    HARVEST PLANNING · MARKET INSIGHT
+                </p>
+
+                <h1>
+                    Plan your harvest.<br>
+                    <span>Choose your market wisely.</span>
+                </h1>
+
+                <p class="hg-welcome-description">
+                    Check the market conditions around your planned harvest and make a more informed selling decision.
+                </p>
+            </div>
+
+            <div class="hg-welcome-aside" aria-label="HarvestGuard purpose">
+                <span class="welcome-leaf" aria-hidden="true">🌿</span>
+                <strong>From harvest to a smarter decision</strong>
+                <span>Simple information. Clear market signals.</span>
+            </div>
+        </section>
+
+
+        <!-- Feature highlights -->
+        <section class="hg-feature-strip" aria-label="HarvestGuard features">
+
+            <div class="hg-feature-item">
+                <span aria-hidden="true">🌾</span>
+                <span>
+                    <strong>Plan</strong>
+                    <small>Enter harvest details</small>
+                </span>
+            </div>
+
+            <div class="hg-feature-item">
+                <span aria-hidden="true">📊</span>
+                <span>
+                    <strong>Understand</strong>
+                    <small>Review market risk</small>
+                </span>
+            </div>
+
+            <div class="hg-feature-item">
+                <span aria-hidden="true">✓</span>
+                <span>
+                    <strong>Decide</strong>
+                    <small>Explore your next step</small>
+                </span>
+            </div>
+
+        </section>
+
+
+        <!-- LIVE MARKET OVERVIEW -->
+        <section class="hg-overview-section">
+
+            <div class="hg-overview-heading">
+                <div>
+                    <p class="hg-section-kicker">MARKET AT A GLANCE</p>
+                    <h2>Your market overview</h2>
+                    <p class="hg-section-description">
+                        A quick look at the mandi information available in HarvestGuard.
+                    </p>
+                </div>
+
+                <span class="hg-live-status" id="backendStatus">
+                    <span class="hg-live-dot"></span>
+                    Connecting to backend...
+                </span>
+            </div>
+
+            <div class="hg-overview-grid">
+
+                <article class="hg-overview-card">
+                    <span class="hg-overview-icon">🏪</span>
+                    <p>Registered mandis</p>
+                    <strong id="totalMandis">—</strong>
+                    <small>Markets available in the database</small>
+                </article>
+
+                <article class="hg-overview-card">
+                    <span class="hg-overview-icon">📦</span>
+                    <p>Arrival records available</p>
+                    <strong id="arrivalMandis">—</strong>
+                    <small>Mandis with recorded Tomato arrivals</small>
+                </article>
+
+                <article class="hg-overview-card">
+                    <span class="hg-overview-icon">📊</span>
+                    <p>Capacity information</p>
+                    <strong id="capacityMandis">—</strong>
+                    <small>Mandis with recorded capacity values</small>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPLORE HARVESTGUARD TOOLS -->
+        <section class="hg-tools-section">
+
+            <div class="hg-tools-heading">
+                <div>
+                    <p class="hg-section-kicker">EXPLORE HARVESTGUARD</p>
+                    <h2>More ways to make informed decisions</h2>
+                    <p class="hg-section-description">
+                        Explore market locations or test different harvest plans.
+                    </p>
+                </div>
+            </div>
+
+            <div class="hg-tools-grid">
+
+                <!-- MEMBER 4: MANDI MAP -->
+                <a href="map.html" class="hg-tool-card hg-map-tool">
+
+                    <div class="hg-tool-top">
+                        <span class="hg-tool-icon">📍</span>
+                        <span class="hg-tool-tag">MEMBER 4</span>
+                    </div>
+
+                    <h3>Explore Mandi Map</h3>
+
+                    <p>
+                        Discover mandi locations, explore market information
+                        and understand the distribution of markets.
+                    </p>
+
+                    <span class="hg-tool-link">
+                        Explore the map <span>→</span>
+                    </span>
+
+                </a>
+
+
+                <!-- MEMBER 5: WHAT-IF SIMULATOR -->
+                <a href="simulator.html" class="hg-tool-card hg-simulator-tool">
+
+                    <div class="hg-tool-top">
+                        <span class="hg-tool-icon">⚖️</span>
+                        <span class="hg-tool-tag">MEMBER 5</span>
+                    </div>
+
+                    <h3>What-If Simulator</h3>
+
+                    <p>
+                        Compare two mandis and see how redirecting
+                        a portion of your harvest could affect congestion risk.
+                    </p>
+
+                    <span class="hg-tool-link">
+                        Try simulation <span>→</span>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <div class="hg-main-grid">
+
+            <!-- Harvest input form -->
+            <section id="harvest" class="hg-card harvest-card">
+
+                <div class="hg-section-heading">
+                    <div>
+                        <p class="hg-section-kicker">STEP 01 · HARVEST DETAILS</p>
+                        <h2>Plan your harvest</h2>
+                        <p class="hg-section-description">
+                            Enter a few details to prepare your market risk analysis.
+                        </p>
+                    </div>
+
+                    <span class="hg-step-marker">01 <span>/ 02</span></span>
+                </div>
+
+
+                <form id="harvestForm" novalidate>
+
+                    <div class="hg-form-grid">
+
+                        <!-- Crop -->
+                        <div class="hg-field">
+
+                            <label for="crop">Crop</label>
+
+                            <div class="hg-select-wrap">
+                                <select id="crop" name="crop" required aria-describedby="cropHint">
+                                    <option value="Tomato">🍅 Tomato</option>
+                                </select>
+
+                                <span class="hg-select-arrow" aria-hidden="true">⌄</span>
+                            </div>
+
+                            <p class="hg-field-hint" id="cropHint">
+                                Tomato is the currently supported crop.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Destination mandi -->
+                        <div class="hg-field">
+
+                            <label for="mandi">Destination mandi</label>
+
+                            <div class="hg-select-wrap">
+                                <select
+                                    id="mandi"
+                                    name="mandi"
+                                    required
+                                    aria-describedby="mandiHint"
+                                    disabled
+                                >
+                                    <option value="">Loading mandis...</option>
+                                </select>
+
+                                <span class="hg-select-arrow" aria-hidden="true">⌄</span>
+                            </div>
+
+                            <p class="hg-field-hint" id="mandiHint">
+                                Choose one of the mandis available in the database.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Expected quantity -->
+                        <div class="hg-field">
+
+                            <label for="quantity">Expected harvest quantity</label>
+
+                            <div class="hg-input-with-unit">
+
+                                <input
+                                    type="number"
+                                    id="quantity"
+                                    name="quantity"
+                                    min="0.001"
+                                    step="any"
+                                    inputmode="decimal"
+                                    placeholder="e.g. 1.5"
+                                    required
+                                    aria-describedby="quantityHint"
+                                >
+
+                                <span class="hg-input-unit">tonnes</span>
+
+                            </div>
+
+                            <p class="hg-field-hint" id="quantityHint">
+                                Enter the expected harvest quantity in tonnes. Example: 1.5 tonnes.
+                            </p>
+
+                        </div>
+
+
+                        <!-- Harvest date -->
+                        <div class="hg-field">
+
+                            <label for="harvestDate">Expected harvest date</label>
+
+                            <input
+                                type="date"
+                                id="harvestDate"
+                                name="harvest_date"
+                                required
+                                aria-describedby="dateHint"
+                            >
+
+                            <p class="hg-field-hint" id="dateHint">
+                                Choose today or a future date. This date is for planning; the current risk API does not use it.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Submit button -->
+                    <div class="hg-form-footer">
+
+                        <button type="submit" id="submitButton" disabled>
+
+                            <span
+                                class="hg-button-spinner"
+                                id="buttonSpinner"
+                                aria-hidden="true"
+                                hidden
+                            ></span>
+
+                            <span id="buttonLabel">Analyse market risk</span>
+
+                            <span class="hg-button-arrow" aria-hidden="true">→</span>
+
+                        </button>
+
+                        <p class="hg-form-assurance">
+                            <span aria-hidden="true">🔒</span>
+                            Your details are used to prepare this harvest analysis.
+                        </p>
+
+                    </div>
+
+                </form>
+
+
+                <!-- Status message -->
+                <p
+                    id="statusMessage"
+                    class="hg-status-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden
+                ></p>
+
+            </section>
+
+
+
+            <!-- Guidance panel -->
+            <aside class="hg-side-column">
+
+                <section class="hg-guide-card">
+
+                    <p class="hg-section-kicker">HOW IT WORKS</p>
+
+                    <h2>A clearer way to plan.</h2>
+
+                    <ol class="hg-step-list">
+
+                        <li>
+                            <span>1</span>
+                            <div>
+                                <strong>Enter harvest details</strong>
+                                <small>Choose Tomato, a mandi, quantity and date.</small>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span>2</span>
+                            <div>
+                                <strong>Review market signals</strong>
+                                <small>See the congestion risk and its explanation.</small>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span>3</span>
+                            <div>
+                                <strong>Explore your options</strong>
+                                <small>Use the map and simulator to compare markets.</small>
+                            </div>
+                        </li>
+
+                    </ol>
+
+                </section>
+
+
+                <section class="hg-tip-card">
+
+                    <span class="hg-tip-icon" aria-hidden="true">✦</span>
+
+                    <div>
+                        <strong>Helpful tip</strong>
+
+                        <p>
+                            Enter your best estimate in tonnes. You can update the details and run another analysis whenever you need.
+                        </p>
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+
+        <!-- Live harvest preview -->
+        <section
+            id="harvestPreview"
+            class="hg-card hg-preview-card"
+            hidden
+            aria-live="polite"
+        >
+
+            <div class="hg-preview-heading">
+
+                <div>
+                    <p class="hg-section-kicker">YOUR HARVEST PLAN</p>
+                    <h2>Quick review</h2>
+                </div>
+
+                <span class="hg-preview-ready">
+                    <span></span>
+                    Ready to analyse
+                </span>
+
+            </div>
+
+
+            <div class="hg-preview-grid">
+
+                <div class="hg-preview-item">
+                    <small>Crop</small>
+                    <strong id="previewCrop">—</strong>
+                </div>
+
+                <div class="hg-preview-item">
+                    <small>Destination mandi</small>
+                    <strong id="previewMandi">—</strong>
+                </div>
+
+                <div class="hg-preview-item">
+                    <small>Expected quantity</small>
+                    <strong id="previewQuantity">—</strong>
+                </div>
+
+                <div class="hg-preview-item">
+                    <small>Harvest date</small>
+                    <strong id="previewDate">—</strong>
+                    <span id="previewCountdown"></span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Risk analysis result -->
+        <section id="risk" class="hg-card hg-risk-card" hidden>
+
+            <div class="hg-risk-heading">
+
+                <div>
+                    <p class="hg-section-kicker">STEP 02 · MARKET OUTLOOK</p>
+                    <h2>Congestion risk analysis</h2>
+
+                    <p class="hg-section-description">
+                        Here is the market risk result for the harvest details you submitted.
+                    </p>
+                </div>
+
+                <span class="hg-risk-heading-icon" aria-hidden="true">◉</span>
+
+            </div>
+
+
+
+            <!-- Risk score -->
+            <div class="hg-risk-score-panel">
+
+                <div class="hg-risk-score-copy">
+
+                    <span class="hg-small-label">RISK LEVEL</span>
+
+                    <p id="riskLabel" class="risk-badge"></p>
+
+                    <h3 id="riskScore" class="hg-risk-score"></h3>
+
+                </div>
+
+
+                <div class="hg-risk-meter">
+
+                    <div class="hg-meter-labels">
+                        <span>Lower risk</span>
+                        <span>Higher risk</span>
+                    </div>
+
+                    <div
+                        class="hg-progress"
+                        role="progressbar"
+                        aria-label="Congestion risk score"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                    >
+                        <div id="riskBar"></div>
+                    </div>
+
+                    <p class="hg-meter-caption">
+                        Risk score from 0 to 100
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Risk explanation -->
+            <div class="hg-explanation-panel">
+
+                <span class="hg-explanation-icon" aria-hidden="true">ⓘ</span>
+
+                <div>
+                    <h3>Why this risk?</h3>
+                    <p id="riskExplanation"></p>
+                </div>
+
+            </div>
+
+
+
+            <!-- Market information -->
+            <div class="hg-information">
+
+                <div class="hg-info-box">
+
+                    <span class="hg-info-icon" aria-hidden="true">📦</span>
+
+                    <div>
+                        <h4>Average arrivals (previous 7 days)</h4>
+                        <p id="expectedArrivals">—</p>
+                    </div>
+
+                </div>
+
+
+                <div class="hg-info-box">
+
+                    <span class="hg-info-icon" aria-hidden="true">🌦️</span>
+
+                    <div>
+                        <h4>Weather conditions</h4>
+                        <p id="weather">—</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p id="resultSource" class="hg-result-source"></p>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- Footer -->
+    <footer class="hg-footer">
+
+        <div class="hg-footer-inner">
+
+            <span>🌱 <strong>HarvestGuard</strong></span>
+
+            <span>Smarter harvest planning. Better-informed market decisions.</span>
+
+            <small>© 2026 HarvestGuard</small>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- Shared API configuration must load before dashboard.js -->
+    <script src="js/api-config.js"></script>
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>

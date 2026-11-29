@@ -1,0 +1,523 @@
+
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.top-navbar {
+    background: #14532d;
+    color: white;
+    padding: 18px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    font-size: 36px;
+}
+
+.brand h1 {
+    font-size: 25px;
+    margin: 0;
+}
+
+.brand p {
+    font-size: 13px;
+    color: #dcfce7;
+    margin-top: 5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #dcfce7;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.system-status {
+    background: rgba(255,255,255,0.12);
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #facc15;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+
+/* =====================================
+   OVERVIEW SECTION
+===================================== */
+
+.overview-section {
+    max-width: 1200px;
+    margin: 38px auto 15px;
+    padding: 0 20px;
+}
+
+.welcome-text {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.welcome-text h2 {
+    font-size: 30px;
+    color: #14532d;
+}
+
+.welcome-text p {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.overview-tag {
+    background: #dcfce7;
+    color: #166534;
+    padding: 11px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   STATISTICS CARDS
+===================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+
+    box-shadow: 0 3px 12px rgba(15,23,42,0.04);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(15,23,42,0.08);
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+.stat-icon.green {
+    background: #dcfce7;
+}
+
+.stat-icon.blue {
+    background: #dbeafe;
+}
+
+.stat-icon.orange {
+    background: #ffedd5;
+}
+
+.stat-icon.red {
+    background: #fee2e2;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: #14532d;
+    font-size: 29px;
+    margin: 10px 0 7px;
+}
+
+.stat-card span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container {
+    max-width: 1200px;
+    width: calc(100% - 40px);
+    margin: 40px auto;
+}
+
+
+/* =====================================
+   SECTION HEADINGS
+===================================== */
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    color: #14532d;
+    margin-bottom: 8px;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 15px;
+}
+
+
+/* =====================================
+   SEARCH BAR
+===================================== */
+
+.search-box {
+    width: 100%;
+    max-width: 430px;
+    margin: 20px 0 22px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 16px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    font-size: 14px;
+    outline: none;
+    background: white;
+
+    transition: 0.2s;
+}
+
+.search-box input:focus {
+    border-color: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+}
+
+
+/* =====================================
+   MAP
+===================================== */
+
+#map {
+    width: 100%;
+    height: 500px;
+
+    border-radius: 14px;
+    border: 1px solid #cbd5e1;
+
+    box-shadow: 0 4px 15px rgba(15,23,42,0.08);
+
+    z-index: 1;
+}
+
+
+/* =====================================
+   MARKET INFORMATION
+===================================== */
+
+.market-section {
+    margin-top: 45px;
+}
+
+.market-subtitle {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.market-card {
+    background: white;
+    padding: 22px;
+
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #16a34a;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.market-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(15,23,42,0.08);
+}
+
+.market-card h3 {
+    color: #166534;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.market-card p {
+    margin-top: 10px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.market-card button {
+    margin-top: 16px;
+    padding: 10px 16px;
+
+    background: #166534;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background 0.2s;
+}
+
+.market-card button:hover {
+    background: #14532d;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 850px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .market-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .top-navbar {
+        flex-wrap: wrap;
+        padding: 18px;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .system-status {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .market-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-text {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-text h2 {
+        font-size: 25px;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    #map {
+        height: 380px;
+    }
+
+    .container {
+        width: calc(100% - 30px);
+    }
+
+}
+
+
+/* Shared HarvestGuard footer — matches the dashboard */
+.hg-footer {
+    margin-top: auto;
+    background: #103923;
+    color: #e5f0e7;
+}
+.hg-footer-inner {
+    width: min(92%, 1220px);
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 auto;
+    font-size: 11px;
+}
+.hg-footer-inner > span:first-child {
+    color: #ffffff;
+    font-size: 13px;
+}
+.hg-footer-inner small {
+    color: #b7d0bd;
+    white-space: nowrap;
+}
+@media (max-width: 600px) {
+    .hg-footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 15px 0;
+    }
+}
+
+
+/* =====================================
+   SHARED LIGHT / DARK MODE TOGGLE
+===================================== */
+.hg-theme-toggle {
+    position:relative; flex:0 0 auto; width:68px; height:36px; padding:3px;
+    display:inline-flex; align-items:center; justify-content:space-between;
+    border:1px solid rgba(255,255,255,.28); border-radius:999px;
+    background:rgba(255,255,255,.16); color:#fff; cursor:pointer;
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.12); transition:background .2s ease;
+}
+.hg-theme-toggle:hover { background:rgba(255,255,255,.25); }
+.hg-theme-icon { z-index:1; width:27px; text-align:center; font-size:15px; line-height:1; }
+.hg-theme-thumb { position:absolute; top:3px; left:3px; width:28px; height:28px; border-radius:50%;
+    background:#fff; box-shadow:0 1px 5px rgba(0,0,0,.22); transition:transform .22s ease; }
+body[data-theme="dark"] .hg-theme-thumb { transform:translateX(32px); }
+.hg-theme-toggle:focus-visible { outline:3px solid #facc15; outline-offset:3px; }
+@media (max-width:850px) { .top-navbar { flex-wrap:wrap; } .hg-theme-toggle { margin-left:auto; } }
+@media (max-width:600px) { .top-navbar { gap:14px; } .nav-links { flex-wrap:wrap; gap:14px; } }
+
+/* Mandi Map dark palette */
+body[data-theme="dark"] { background:#101b16; color:#e5eee8; }
+body[data-theme="dark"] .top-navbar { background:#0d2418; }
+body[data-theme="dark"] .overview-section, body[data-theme="dark"] .container { color:#e5eee8; }
+body[data-theme="dark"] .welcome-text h2, body[data-theme="dark"] .section-heading h2,
+body[data-theme="dark"] .stat-card h2, body[data-theme="dark"] .market-card h3 { color:#b8e3c4; }
+body[data-theme="dark"] .welcome-text p, body[data-theme="dark"] .section-heading p,
+body[data-theme="dark"] .market-subtitle, body[data-theme="dark"] .stat-card p,
+body[data-theme="dark"] .market-card p { color:#a9bdb0; }
+body[data-theme="dark"] .overview-tag { background:#254332; color:#c7efd2; }
+body[data-theme="dark"] .stat-card, body[data-theme="dark"] .market-card {
+    background:#1b2a22; border-color:#34483b; color:#e5eee8; box-shadow:0 4px 15px rgba(0,0,0,.2); }
+body[data-theme="dark"] .stat-card span { color:#9db2a4; }
+body[data-theme="dark"] .search-box input { background:#142119; color:#e5eee8; border-color:#405848; color-scheme:dark; }
+body[data-theme="dark"] .search-box input::placeholder { color:#91a699; }
+body[data-theme="dark"] .market-card button { background:#267a4b; }
+body[data-theme="dark"] .hg-footer { background:#0b1510; color:#dcebe0; }
+body[data-theme="dark"] #map { border-color:#405848; box-shadow:0 4px 15px rgba(0,0,0,.3); }
+body[data-theme="dark"] .leaflet-popup-content-wrapper, body[data-theme="dark"] .leaflet-popup-tip {
+    background:#1b2a22; color:#e5eee8; }
+body[data-theme="dark"] .leaflet-control-zoom a, body[data-theme="dark"] .leaflet-control-attribution {
+    background:#1b2a22 !important; color:#e5eee8 !important; border-color:#405848 !important; }
+
+/* Backend loading/error state for database-driven map content. */
+.map-load-status {
+    max-width: 1200px;
+    margin: 12px auto;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #ecfdf3;
+    color: #166534;
+    font-size: 14px;
+}
+.map-load-status.is-error,
+.market-load-error {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+.map-load-status[hidden] { display: none; }
+.market-card[hidden] { display: none; }
+.market-card button:disabled { opacity: .5; cursor: not-allowed; }

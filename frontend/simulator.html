@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HarvestGuard | What-If Simulator</title>
+
+    <!-- Simulator-only styles -->
+    <link rel="stylesheet" href="css/simulator.css">
+</head>
+
+<body>
+
+    <header class="top-navbar">
+        <a class="brand" href="dashboard.html" aria-label="HarvestGuard home">
+            <span class="brand-icon">🌾</span>
+            <div>
+                <h1>HarvestGuard</h1>
+                <p>Smart Agricultural Intelligence</p>
+            </div>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="map.html">Mandi Map</a>
+            <a href="simulator.html" aria-current="page">What-If Simulator</a>
+        </nav>
+        <div class="system-status" id="sim-conn" role="status" title="Backend connection status">
+            <span class="status-dot"></span>
+            <span id="sim-conn-text">Checking backend…</span>
+        </div>
+        <button class="hg-theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+            <span class="hg-theme-icon hg-theme-sun" aria-hidden="true">☀️</span>
+            <span class="hg-theme-thumb" aria-hidden="true"></span>
+            <span class="hg-theme-icon hg-theme-moon" aria-hidden="true">🌙</span>
+        </button>
+    </header>
+
+
+    <!-- OVERVIEW SECTION -->
+    <section class="overview-section" id="overview">
+        <div class="welcome-text">
+            <div>
+                <h2>What-If Simulator</h2>
+                <p>Compare mandi risk before and after redirecting part of the Tomato harvest.</p>
+            </div>
+            <span class="overview-tag">
+                🧪 Scenario Planning
+            </span>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+        <section class="sim-main" aria-labelledby="sim-heading">
+            <div class="section-heading">
+                <div>
+                    <h2 id="sim-heading">Test a smarter plan</h2>
+                    <p>Select a source and destination mandi, then choose how much of the harvest to redirect.</p>
+                </div>
+            </div>
+            <div class="sim-panel">
+                <div class="sim-form">
+                    <div class="sim-field">
+                        <label for="sim-source-mandi">Source mandi</label>
+                        <select id="sim-source-mandi" required></select>
+                    </div>
+
+                    <div class="sim-field">
+                        <label for="sim-destination-mandi">Destination mandi</label>
+                        <select id="sim-destination-mandi" required></select>
+                    </div>
+
+                    <div class="sim-field">
+                        <label for="sim-quantity">Expected Tomato harvest at source</label>
+                        <div class="sim-input-wrap">
+                            <input type="number" id="sim-quantity" min="0.01" step="0.01" placeholder="e.g. 80" required>
+                            <span class="sim-unit" id="sim-unit">tonnes</span>
+                        </div>
+                    </div>
+
+                    <div class="sim-field">
+                        <label for="sim-destination-quantity">Existing expected harvest at destination</label>
+                        <div class="sim-input-wrap">
+                            <input type="number" id="sim-destination-quantity" min="0" step="0.01" value="0">
+                            <span class="sim-unit">tonnes</span>
+                        </div>
+                        <span class="sim-hint">Enter 0 when there is no other expected supply.</span>
+                    </div>
+
+                    <div class="sim-field sim-wide">
+                        <label for="sim-pct">Redirect <span class="sim-pct"><span id="sim-pct-val">20</span>%</span> of the source harvest</label>
+                        <input type="range" id="sim-pct" min="0" max="100" step="5" value="20">
+                    </div>
+                </div>
+
+                <p class="sim-snapshot" id="sim-snapshot">Mandi information will appear after the backend data loads.</p>
+
+                <button type="button" class="sim-button" id="sim-run" disabled>Run simulation <span aria-hidden="true">→</span></button>
+                <p class="sim-lock">The simulator uses the backend's database values and does not save or modify records.</p>
+            </div>
+            <p id="sim-status" class="sim-status" role="status" aria-live="polite"></p>
+            <div class="sim-summary" id="sim-summary" aria-live="polite"></div>
+            <div id="sim-result"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER (same as map page) -->
+    <footer class="hg-footer">
+        <div class="hg-footer-inner">
+            <span>🌾 <strong>HarvestGuard</strong></span>
+            <span>Smarter harvest planning. Better-informed market decisions.</span>
+            <small>© 2026 HarvestGuard</small>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/api-config.js"></script>
+    <script src="js/simulator.js"></script>
+
+</body>
+</html>
