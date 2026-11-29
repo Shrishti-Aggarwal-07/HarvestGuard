@@ -4,6 +4,17 @@ This integration package uses Member 1 + Member 2's backend/database as the base
 
 The package includes the dashboard (`dashboard.html`), the mandi map and the What-If simulator. All three read data from the Flask backend.
 
+
+## Live Demo
+
+**HarvestGuard is deployed and publicly accessible.**
+
+- [Open Project](https://harvestguard-project.onrender.com/)
+- [Dashboard](https://harvestguard-project.onrender.com/dashboard.html)
+- [Mandi Monitoring Map](https://harvestguard-project.onrender.com/map.html)
+- [What-If Simulator](https://harvestguard-project.onrender.com/simulator.html)
+- [Backend API](https://harvestguard-backend-yoe1.onrender.com/api/mandis)
+
 ## What was changed
 
 ### Backend (kept as the foundation)
@@ -178,3 +189,8 @@ python seed_demo_data.py
 4. The simulator loads two mandi selectors from the API.
 5. A simulation displays before/after risk for both mandis.
 6. The API response contains `"database_modified": false`.
+
+
+## Data Disclaimer
+
+HarvestGuard currently uses demonstration data for mandi arrivals, weather conditions and harvest inputs. These records are intended to demonstrate the system's functionality and do not represent verified live market data.
